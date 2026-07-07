@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사지 말고 입양하세요 : 유기견 가족 찾기 캠페인</title>
+    <style>
+        /* --- CSS 스타일링 --- */
+        :root {
+            --primary-color: #ff9f43;
+            --secondary-color: #10ac84;
+            --dark-color: #222f3e;
+            --light-color: #f5f6fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Malgun Gothic', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* 헤더 & 네비게이션 */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        /* 히어로 섹션 (메인 배너) */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #e67e22;
+        }
+
+        /* 소개 및 슬라이드 섹션 */
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        /* 유기견 카드 슬라이더 */
+        .slider-wrapper {
+            position: relative;
+            max-width: 400px;
+            margin: 0 auto 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: none; /* 기본적으로 숨김 */
+        }
+
+        .card.active {
+            display: block; /* 활성화된 카드만 표시 */
+        }
+
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 25px;
+        }
+
+        .card-info h3 {
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background 0.3s;
+        }
+
+        .slider-btn:hover {
+            background: rgba(0,0,0,0.8);
+        }
+
+        .prev { left: -50px; }
+        .next { right: -50px; }
+
+        /* 푸터 */
+        footer {
+            background-color: var(--dark-color);
+            color: #a0a0a0;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">🐾 공존(共存)</a>
+            <button class="btn" style="padding: 8px 20px;" onclick="actionAlert('정기 후원')">후원하기</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>사지 말고, 입양하세요</h1>
+        <p>기다림에 지친 아이들에게 따뜻한 가족의 손길을 내어주세요.<br>여러분의 작은 관심이 한 생명을 구원할 수 있습니다.</p>
+        <button class="btn" onclick="actionAlert('캠페인 참여')">캠페인 참여하기</button>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">가족을 기다리는 아이들</h2>
+        
+        <div class="slider-wrapper">
+            <div class="card active">
+                <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=600" alt="강아지 해피">
+                <div class="card-info">
+                    <h3>해피 (푸들, 2세)</h3>
+                    <p>사람을 무척 좋아하고 애교가 많은 똑순이입니다. 앉아, 손! 도 잘해요.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1537151625747-768eb64519f2?auto=format&fit=crop&q=80&w=600" alt="강아지 초코">
+                <div class="card-info">
+                    <h3>초코 (믹스견, 1세)</h3>
+                    <p>겁이 조금 있지만 친해지면 누구보다 충성스러운 든든한 친구입니다.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=600" alt="강아지 백구">
+                <div class="card-info">
+                    <h3>구름이 (진돗개 믹스, 3세)</h3>
+                    <p>의젓하고 조용한 성격으로, 산책을 정말 좋아하는 건강한 아이입니다.</p>
+                </div>
+            </div>
+
+            <button class="slider-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+            <button class="slider-btn next" onclick="moveSlide(1)">&#10095;</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 유기견 입양 캠페인 [공존]. All 권리 소유.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">본 사이트는 유기견 인식 개선을 위한 샘플 캠페인 페이지입니다.</p>
+    </footer>
+
+    <script>
+        // 슬라이드 기능 구현
+        let currentIdx = 0;
+        const cards = document.querySelectorAll('.card');
+        const totalCards = cards.length;
+
+        function moveSlide(direction) {
+            // 현재 보이고 있는 카드 숨기기
+            cards[currentIdx].classList.remove('active');
+            
+            // 인덱스 계산 (처음이나 끝으로 가면 순환하도록 처리)
+            currentIdx += direction;
+            if (currentIdx >= totalCards) {
+                currentIdx = 0;
+            } else if (currentIdx < 0) {
+                currentIdx = totalCards - 1;
+            }
+            
+            // 새로운 카드 보여주기
+            cards[currentIdx].classList.add('active');
+        }
+
+        // 버튼 클릭 시 안내 알림창
+        function actionAlert(type) {
+            alert(`감사합니다! [${type}] 페이지는 준비 중입니다. 유기견들에게 지속적인 관심을 부탁드립니다! 🐾`);
+        }
+    </script>
+</body>
+</html>
